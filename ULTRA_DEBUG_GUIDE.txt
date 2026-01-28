@@ -1,0 +1,97 @@
+🔬 ULTRA-VERBOSE DEBUG VERSION - READY!
+=====================================
+
+✅ WHAT'S NEW
+-------------
+Added ULTRA-detailed debugging output that shows EXACTLY which validation layer fails:
+
+1. Shows expected pulse counts (MIN_PULSES, MAX_PULSES)
+2. Shows actual pulse counts detected (rising edges, falling edges)
+3. Shows threshold calculations
+4. Shows signal peak vs noise floor
+5. Shows every single validation layer result
+
+🎯 HOW TO USE
+-------------
+1. Open Command Prompt (cmd.exe) - IMPORTANT: Must see console output!
+
+2. Navigate to the folder:
+   cd C:\Users\Systems1\Documents\garage_remote
+
+3. Run the program:
+   python garage_controller.py
+
+4. In the GUI:
+   - Connect HackRF (green status)
+   - Enable Diagnostic Mode (checkbox)
+   - Start Learning Mode (RED button)
+
+5. Press your remote button (hold 2-3 seconds)
+
+6. Watch the CONSOLE WINDOW (black cmd.exe window, NOT the GUI)
+
+📊 WHAT YOU'LL SEE
+------------------
+In the console, you'll see output like this:
+
+======================================================================
+[DEBUG] ====== STARTING DECODE ======
+[DEBUG] Samples: 131072
+[DEBUG] Sample rate: 2.0 MHz
+[DEBUG] Expected MIN_PULSES: 10
+[DEBUG] Expected MAX_PULSES: 1000
+[DEBUG] ================================
+[DEBUG] PASS Layer 1: Sample count OK (131072)
+[DEBUG] PASS Layer 2: Duration OK (65.5ms)
+[DEBUG] PASS Layer 3: Power OK (0.528)
+[DEBUG] PASS Layer 4: SNR OK (6.0dB)
+[DEBUG] PASS Layer 5: Peak/Noise OK (0.842/0.156)
+[DEBUG] ====== PULSE DETECTION DETAILS ======
+[DEBUG] Rising edges detected: 3
+[DEBUG] Falling edges detected: 3
+[DEBUG] Pulses (min of both): 3
+[DEBUG] Threshold used: 0.1234
+[DEBUG] Signal peak: 0.8420
+[DEBUG] Noise floor: 0.1560
+[DEBUG] ====================================
+[DEBUG] FAIL Layer 6: Pulses 3 (range: 10-1000)
+
+📝 COPY THE OUTPUT
+------------------
+When you see the FIRST [DEBUG] FAIL line, copy the ENTIRE debug section
+and send it to me. I'll know EXACTLY which threshold to adjust!
+
+💡 MY PREDICTION
+----------------
+Based on your strong signals (Power=0.528!) but consistent rejection,
+I predict you'll see:
+
+[DEBUG] Rising edges detected: 0-5
+[DEBUG] Falling edges detected: 0-5
+[DEBUG] Pulses (min of both): 0-5
+[DEBUG] FAIL Layer 6: Pulses 3 (range: 10-1000)
+
+This means your Genie remote uses FSK (Frequency Shift Keying)
+instead of OOK (On-Off Keying), which explains why no pulses are detected.
+
+If that's the case, I'll add FSK decoding support!
+
+🚀 READY TO TEST
+----------------
+Run it now and send me the debug output!
+
+Current thresholds:
+- MIN_SIGNAL_STRENGTH: 0.045
+- MIN_SNR: 2.5 dB
+- MIN_PULSES: 10
+- MAX_PULSES: 1000
+- MIN_DURATION: 5ms
+- MAX_DURATION: 100ms
+
+Your remote's typical values:
+- Power: 0.050-0.528 ✓
+- SNR: 3.5-12.5 dB ✓
+- Duration: 65.5ms ✓
+- Samples: 131,072 ✓
+
+Everything passes except the pulse count!

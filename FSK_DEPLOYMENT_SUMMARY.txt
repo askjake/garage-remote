@@ -1,0 +1,81 @@
+
+═══════════════════════════════════════════════════════════════════════════
+  ✅ FSK DECODER DEPLOYMENT SUMMARY
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 ROOT CAUSE IDENTIFIED:
+
+Your Genie Intellicode G 1000 remote uses FSK (Frequency Shift Keying),
+NOT OOK (On-Off Keying). The original decoder only supported OOK.
+
+Evidence from your diagnostic output:
+  - Power: 0.528 (STRONG!)
+  - SNR: 11.5 dB (EXCELLENT!)
+  - Pulses: 2234 (way too many for OOK)
+  - Duration: 65.5ms (constant, not discrete pulses)
+
+This pattern is classic FSK - continuous transmission with frequency shifts.
+
+═══════════════════════════════════════════════════════════════════════════
+  🔧 SOLUTION DEPLOYED:
+═══════════════════════════════════════════════════════════════════════════
+
+✓ Enhanced decode_ook_signal() method
+✓ Added FSK frequency demodulation
+✓ Hybrid decoder: tries OOK first, falls back to FSK
+✓ Detects Genie Intellicode preamble patterns
+✓ Returns modulation type in result
+✓ Verbose debugging for troubleshooting
+
+═══════════════════════════════════════════════════════════════════════════
+  📁 FILES:
+═══════════════════════════════════════════════════════════════════════════
+
+/home/montjac/garage_remote/
+  ✓ garage_controller.py - Enhanced with FSK support
+  ✓ garage_controller_backup.py - Original backup
+  ✓ FSK_DECODER_GUIDE.txt - Detailed instructions
+  ✓ FSK_DEPLOYMENT_SUMMARY.txt - This file
+
+═══════════════════════════════════════════════════════════════════════════
+  🚀 QUICK START:
+═══════════════════════════════════════════════════════════════════════════
+
+cd /home/montjac/garage_remote/
+python garage_controller.py
+
+Then:
+1. Connect HackRF
+2. Enable Diagnostic Mode
+3. Start Learning Mode
+4. Hold Genie remote CLOSE to antenna
+5. Press and HOLD button 2-3 seconds
+6. Watch console for [DEBUG] output
+
+═══════════════════════════════════════════════════════════════════════════
+  📊 WHAT TO EXPECT:
+═══════════════════════════════════════════════════════════════════════════
+
+CONSOLE OUTPUT:
+[DEBUG] OOK failed, attempting FSK decoding...
+[DEBUG] FSK: Calculated instantaneous frequency
+[DEBUG] FSK: Decoded 65 bits
+[DEBUG] SUCCESS! FSK decoding complete (Genie Intellicode)
+
+GUI OUTPUT:
+✅ SUCCESS! New remote paired: RMT-XXXXX
+   Modulation: FSK
+
+═══════════════════════════════════════════════════════════════════════════
+  🔬 IF STILL REJECTED:
+═══════════════════════════════════════════════════════════════════════════
+
+Copy the full [DEBUG] output from console and send it.
+We'll see exactly where FSK decoding is failing and adjust.
+
+═══════════════════════════════════════════════════════════════════════════
+  ✅ READY TO TEST!
+═══════════════════════════════════════════════════════════════════════════
+
+The FSK decoder is deployed and ready to pair your Genie Intellicode G 1000!
+

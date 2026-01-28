@@ -1,0 +1,122 @@
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║              🔬 VERBOSE DEBUG VERSION DEPLOYED! 🔬                   ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+🎯 WHAT'S NEW
+
+Added VERBOSE debugging that shows EXACTLY which validation layer fails!
+
+When diagnostic mode is enabled, you'll see detailed output like:
+
+[DEBUG] Starting decode with 131072 samples
+[DEBUG] PASS Layer 1: Sample count OK (131072)
+[DEBUG] PASS Layer 2: Duration OK (65.5ms)
+[DEBUG] PASS Layer 3: Power OK (0.528)
+[DEBUG] PASS Layer 4: SNR OK (7.7dB)
+[DEBUG] PASS Layer 5: Peak/Noise OK (0.842/0.156)
+[DEBUG] FAIL Layer 6: Pulses 5 (range: 10-150)
+                       ↑ THIS is what's failing!
+
+═══════════════════════════════════════════════════════════════════════
+
+🎮 HOW TO USE
+
+Step 1: Run from command line (NOT double-click)
+  cd C:\Users\Systems1\Documents\garage_remote
+  python garage_controller.py
+
+Step 2: Connect HackRF (green status)
+
+Step 3: Enable Diagnostic Mode (check the box)
+
+Step 4: Press your remote button
+
+Step 5: Watch the CONSOLE/TERMINAL window
+  • NOT the GUI activity log
+  • The black command prompt window
+  • You'll see [DEBUG] messages there
+
+═══════════════════════════════════════════════════════════════════════
+
+📊 WHAT TO LOOK FOR
+
+The debug output shows 10 validation layers:
+
+Layer 1: Sample count (must be >= 200)
+Layer 2: Duration (5-100ms for Genie)
+Layer 3: Power (must be >= 0.045)
+Layer 4: SNR (must be >= 2.5 dB)
+Layer 5: Peak/Noise ratio (must be >= 2.5x)
+Layer 6: Pulse count (must be 10-150)
+Layer 7: Pulse timing consistency
+Layer 8: Preamble detection (optional)
+Layer 9: Serial validation (skipped)
+Layer 10: Button validation (0-15)
+
+Find the FIRST "FAIL" line - that's the problem!
+
+═══════════════════════════════════════════════════════════════════════
+
+🔍 LIKELY CULPRITS
+
+Based on your signals (Power=0.528, SNR=12.5dB, Duration=65.5ms):
+  ✓ Layers 1-5 should all PASS
+  ✗ Layer 6 (pulse count) or Layer 7 (timing) likely failing
+
+This means:
+  • Not enough distinct pulses detected
+  • Or pulses are too inconsistent
+  • Signal may be continuous carrier, not pulsed
+
+═══════════════════════════════════════════════════════════════════════
+
+📝 WHAT TO DO
+
+1. Run the app from command line
+2. Enable diagnostic mode
+3. Press remote button (hold 2-3 seconds)
+4. Look at the console window
+5. Find the FIRST [DEBUG] FAIL line
+6. Copy/paste that entire section to me
+
+Example of what to copy:
+```
+[DEBUG] Starting decode with 131072 samples
+[DEBUG] PASS Layer 1: Sample count OK (131072)
+[DEBUG] PASS Layer 2: Duration OK (65.5ms)
+[DEBUG] PASS Layer 3: Power OK (0.528)
+[DEBUG] PASS Layer 4: SNR OK (7.7dB)
+[DEBUG] PASS Layer 5: Peak/Noise OK (0.842/0.156)
+[DEBUG] FAIL Layer 6: Pulses 5 (range: 10-150)
+```
+
+Then I'll know EXACTLY what to fix!
+
+═══════════════════════════════════════════════════════════════════════
+
+💡 ABOUT THE BUTTON THAT DOESN'T SHOW ANYTHING
+
+If one button doesn't even trigger a REJECTED signal:
+  • It's failing at Layer 1 or 2 (very early)
+  • Probably not enough samples
+  • Or signal too short/long
+  • Debug output will show this too
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 NEXT STEPS
+
+Once you send me the debug output, I'll:
+  1. See exactly which layer is failing
+  2. Adjust that specific threshold
+  3. Or disable that layer entirely
+  4. Get your remote paired!
+
+═══════════════════════════════════════════════════════════════════════
+
+                Ready to Debug! 🔬
+
+═══════════════════════════════════════════════════════════════════════

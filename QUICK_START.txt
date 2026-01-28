@@ -1,0 +1,59 @@
+QUICK START - VERBOSE DEBUG MODE
+=================================
+
+ALL FIXES APPLIED
+-----------------
+- Print buffering fixed (flush=True)
+- [INIT] message shows diagnostic mode status
+- [GUI] messages show checkbox state
+- [RF CAPTURE] shows every signal received
+- [DEBUG] shows validation layer results
+- [DECODE] shows success/failure
+- FSK decoder for Genie Intellicode
+
+RUN IT NOW
+----------
+cd /home/montjac/garage_remote/
+python garage_controller.py
+
+WHAT YOU WILL SEE
+-----------------
+1. When app starts:
+   [INIT] Diagnostic mode: False
+   [INIT] Sample rate: 2000000
+
+2. When you check Diagnostic Mode:
+   [GUI] Diagnostic mode checkbox: True
+   [GUI] HackRF diagnostic_mode attribute: True
+
+3. When you press remote:
+   [RF CAPTURE] Power=0.528 Samples=131072
+   [DEBUG] Starting decode...
+   [DEBUG] PASS/FAIL messages...
+   [DECODE] Success or Rejected
+
+TESTING STEPS
+-------------
+1. Run from terminal (to see console output)
+2. Connect HackRF (wait for green status)
+3. Check Diagnostic Mode checkbox
+4. Start Learning Mode (button turns red)
+5. Hold remote VERY close to antenna (< 6 inches)
+6. Press and HOLD button for 2-3 seconds
+7. Watch CONSOLE (terminal) for output
+
+IF NO OUTPUT
+------------
+Try: python -u garage_controller.py
+(Forces unbuffered output)
+
+SEND ME IF IT FAILS
+-------------------
+1. Complete console output
+2. Which remote (Genie/Craftsman)
+3. Does LED light up when pressed?
+4. How close to antenna?
+
+READY TO TEST!
+--------------
+You WILL see output this time!

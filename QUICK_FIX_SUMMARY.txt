@@ -1,0 +1,36 @@
+QUICK FIX SUMMARY - Verbose Debug Added
+
+THE PROBLEM:
+  You saw level meter jump but NO console output
+  Signals were being silently dropped before reaching decoder
+
+THE FIX:
+  1. Added [RF CAPTURE] output IMMEDIATELY when RF detected
+  2. Lowered threshold from 0.05 to 0.01 (5x more sensitive)
+  3. Added [DECODE] output showing success/failure
+  
+TEST NOW:
+  cd /home/montjac/garage_remote/
+  python garage_controller.py
+  
+  Enable Diagnostic Mode
+  Press remote button
+  Watch TERMINAL for output
+
+YOU SHOULD SEE:
+  [RF CAPTURE] Power=0.XXX Samples=XXXXX
+  [DEBUG] Starting decode...
+  [DEBUG] PASS/FAIL for each layer
+  [DECODE] Success or Rejected
+
+IF YOU SEE NOTHING:
+  - Check antenna connection
+  - Move remote closer (< 6 inches)
+  - Check HackRF green status
+
+IF YOU SEE [RF CAPTURE] BUT [DECODE FAIL]:
+  - Copy ENTIRE output
+  - Send to me
+  - I will analyze which layer is failing
+
+Ready to test!

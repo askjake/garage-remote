@@ -1,0 +1,55 @@
+EXCEPTION DEBUGGING ADDED - TEST NOW
+=====================================
+
+PROBLEM IDENTIFIED
+------------------
+The decoder is being called (you see [PRE-DECODE]) but:
+- No [DEBUG] output from inside decoder
+- No [POST-DECODE] output after decoder
+- No [DECODE] success/failure message
+
+This means the decoder is CRASHING with an exception!
+
+FIX APPLIED
+-----------
+Added try/except around the decoder call that will:
+- Catch ANY exception
+- Print the exception type and message
+- Print full stack trace
+- Show exactly which line is crashing
+
+WHAT YOU WILL SEE NOW
+---------------------
+When you press the remote, you will see:
+
+[RF CAPTURE] Power=0.226 Samples=131072
+[PRE-DECODE] About to call decoder with debug=True
+[EXCEPTION] Decoder crashed: TypeError: unsupported operand type
+Traceback (most recent call last):
+  File "...", line XXX, in receive_from_hardware
+    decoded = self.decoder.decode_ook_signal(...)
+  File "...", line YYY, in decode_ook_signal
+    [EXACT LINE THAT CRASHES]
+TypeError: [EXACT ERROR MESSAGE]
+
+This will show us EXACTLY what is wrong!
+
+TEST NOW
+--------
+cd /home/montjac/garage_remote/
+python garage_controller.py
+
+1. Connect HackRF
+2. Enable Diagnostic Mode
+3. Start Learning Mode
+4. Press remote (hold 2-3 seconds, close to antenna)
+5. Watch console for [EXCEPTION] message
+
+SEND ME
+-------
+The complete [EXCEPTION] output including the traceback.
+This will show the exact line and error causing the crash.
+
+READY!
+------
+We will finally see what is breaking the decoder!

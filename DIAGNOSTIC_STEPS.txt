@@ -1,0 +1,56 @@
+HACKRF NOT RECEIVING - DIAGNOSTIC STEPS
+========================================
+
+STEP 1: Test HackRF is working
+-------------------------------
+Run this command directly:
+
+hackrf_transfer -r /dev/null -f 315000000 -s 2000000 -g 40 -l 32 -a 1
+
+You should see output like:
+  call hackrf_sample_rate_set(2.000 MHz)
+  call hackrf_baseband_filter_bandwidth_set(1.750 MHz)
+  ...
+
+If you see errors, HackRF has a problem.
+
+STEP 2: Use the signal monitor
+-------------------------------
+Run:
+  python hackrf_monitor.py
+
+This shows real-time power levels.
+Press your remote - you should see power spike above 0.045
+
+STEP 3: Check frequency
+-----------------------
+Your Genie remote might not be 315 MHz!
+Common frequencies:
+  - 315 MHz (most common in USA)
+  - 390 MHz (some Genie models)
+  - 433 MHz (Europe/some models)
+
+Try the monitor with different frequencies:
+  Edit hackrf_monitor.py and change:
+    freq = 315e6
+  to:
+    freq = 390e6
+
+STEP 4: Check antenna
+----------------------
+- Is antenna connected to HackRF?
+- Try moving remote closer (within 1 foot)
+- Check remote battery
+
+STEP 5: Manual test
+--------------------
+Try capturing to a file:
+
+hackrf_transfer -r test.bin -f 315000000 -s 2000000 -g 40 -l 32 -a 1
+
+Press remote for 5 seconds, then Ctrl+C
+
+Check file size:
+ls -lh test.bin
+
+Should be several MB if receiving.

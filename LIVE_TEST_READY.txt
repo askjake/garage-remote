@@ -1,0 +1,93 @@
+HACKRF LIVE TEST - READY TO RUN
+================================
+
+HARDWARE DETECTED
+-----------------
+✓ HackRF One found on Bus 007 Device 011
+✓ Device ID: 1d50:6089 (Great Scott Gadgets HackRF One SDR)
+✓ Script created and syntax verified
+
+THE SCRIPT
+----------
+File: hackrf_live_test.py
+
+This is a robust signal capture tool that:
+1. Auto-calibrates noise floor (5 seconds)
+2. Filters out rogue signals and interference
+3. Captures only real remote transmissions
+4. Shows detailed signal analysis
+5. Attempts to decode the signal
+
+FILTERING RULES
+---------------
+✓ Power must be 5x above noise floor
+✓ Power must be > 0.08 absolute minimum
+✓ Duration must be 5-100ms
+✓ Rejects brief noise spikes
+✓ Rejects continuous interference
+
+HOW TO RUN
+----------
+cd ~/garage_remote
+source venv/bin/activate
+sudo python hackrf_live_test.py
+
+WHAT WILL HAPPEN
+----------------
+1. Script starts and checks HackRF
+2. Calibrates noise floor for 5 seconds
+3. Shows detection threshold
+4. Waits for your remote signal
+5. When you press the button:
+   - Captures the complete transmission
+   - Analyzes signal quality
+   - Shows power, SNR, duration
+   - Attempts to decode pulses
+   - Reports if OOK or FSK
+
+EXPECTED OUTPUT
+---------------
+After calibration, you'll see:
+
+  🎮 READY! Press your remote button now!
+  
+  Filtering rules:
+    ✓ Power > 0.0400 (5x noise floor)
+    ✓ Power > 0.08 (absolute minimum)
+    ✓ Duration: 5-100ms
+  
+  Monitoring...
+
+Then when you press the remote:
+
+  [SIGNAL #1] Activity detected (power=0.3245), buffering...
+  [INFO] Signal ended: 131072 samples (65.5ms)
+  ✓ REAL REMOTE SIGNAL DETECTED!
+  
+  Signal Analysis:
+    Mean Power:   0.3245
+    Peak Power:   0.8420
+    SNR:          8.5 dB
+    Duration:     65.5 ms
+    Samples:      131072
+  
+  Decoding signal...
+  
+  [DEBUG] STARTING DECODE
+  [DEBUG] Samples: 131072
+  [DEBUG] ====== PULSE DETECTION ======
+  [DEBUG] Rising edges:  3
+  [DEBUG] Falling edges: 3
+  [DEBUG] Valid pulses:  3
+  
+  ✗ Too few pulses - likely FSK/PSK modulation, not OOK
+     Genie remotes often use FSK (frequency shift keying)
+
+READY TO START
+--------------
+I am ready to watch the output.
+
+When you're ready, run:
+  sudo python hackrf_live_test.py
+
+Then tell me when to watch, and press your remote button!

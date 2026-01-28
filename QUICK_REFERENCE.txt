@@ -1,0 +1,68 @@
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    🚀 QUICK REFERENCE CARD                                ║
+║              FSK Decoder for Genie Intellicode Remotes                    ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📍 LOCATION: /home/montjac/garage_remote/
+
+🎯 PROBLEM SOLVED:
+   Genie Intellicode G 1000 uses FSK (not OOK)
+   Original decoder only supported OOK
+   → Added FSK decoder that auto-detects modulation type
+
+✅ WHAT WAS CHANGED:
+   ✓ Enhanced decode_ook_signal() with FSK support
+   ✓ Tries OOK first, falls back to FSK automatically
+   ✓ Returns modulation type in result
+   ✓ Verbose [DEBUG] output for troubleshooting
+
+🚀 QUICK START:
+   cd /home/montjac/garage_remote/
+   python garage_controller.py
+
+📋 TESTING STEPS:
+   1. Connect HackRF (green status)
+   2. Enable Diagnostic Mode ☑
+   3. Start Learning Mode (RED button)
+   4. Hold Genie remote CLOSE to antenna (< 1 foot)
+   5. Press and HOLD button 2-3 seconds
+   6. Watch console for [DEBUG] output
+
+✅ SUCCESS INDICATORS:
+   Console: [DEBUG] SUCCESS! FSK decoding complete (Genie Intellicode)
+   GUI Log: ✅ SUCCESS! New remote paired: RMT-XXXXX
+   GUI Log: Modulation: FSK
+   Diagnostic: [DIAG] RF Activity: Power=0.5+ SNR=11+dB - ACCEPTED ✓
+
+🔬 YOUR SIGNAL STATS:
+   Power: 0.528 (EXCELLENT!)
+   SNR: 11.5 dB (EXCELLENT!)
+   Duration: 65.5ms (Perfect for Genie)
+   → Should now be ACCEPTED by FSK decoder
+
+💡 TROUBLESHOOTING:
+   ⚠ ImportError scipy → pip install scipy
+   ⚠ Still rejected → Copy [DEBUG] output and send it
+   ⚠ One button dead → Try other buttons on remote
+   ⚠ Power too low → Move closer, check battery
+
+📁 FILES:
+   garage_controller.py - Enhanced with FSK (56 KB)
+   garage_controller_backup.py - Original OOK-only (45 KB)
+   FSK_DECODER_GUIDE.txt - Detailed instructions
+   FSK_DEPLOYMENT_SUMMARY.txt - Quick summary
+   FINAL_DEPLOYMENT_SUMMARY.txt - Complete documentation
+   QUICK_REFERENCE.txt - This card
+
+🔄 ROLLBACK:
+   cp garage_controller_backup.py garage_controller.py
+
+📞 IF STILL FAILS:
+   Send me the console [DEBUG] output
+   I'll analyze where FSK is failing
+   We can adjust FSK parameters
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║  ✅ READY TO PAIR YOUR GENIE INTELLICODE G 1000!                         ║
+╚═══════════════════════════════════════════════════════════════════════════╝

@@ -1,0 +1,124 @@
+ULTRA-VERBOSE DEBUG MODE - TROUBLESHOOTING GUIDE
+
+PROBLEM SOLVED
+You were seeing the level meter jump but NO console output. This was because:
+  - Signals with power < 0.05 were silently dropped
+  - Debug output only happened INSIDE the decoder
+  - If signal failed early, you saw nothing
+
+FIXES APPLIED
+1. Added [RF CAPTURE] output IMMEDIATELY when RF detected
+2. Lowered diagnostic threshold from 0.05 to 0.01 (5x more sensitive)
+3. Added [DECODE SUCCESS/FAIL] output AFTER decode attempt
+4. FSK decoder already integrated from previous update
+
+HOW TO TEST
+
+1. Open Terminal (important - you MUST see console output!)
+   
+   cd /home/montjac/garage_remote/
+   python garage_controller.py
+
+2. In the GUI:
+   - Click "Connect HackRF" (wait for green)
+   - Check "Diagnostic Mode" checkbox
+   - Click "START LEARNING MODE" (button turns red)
+
+3. Press your Genie remote button (hold 2-3 seconds)
+
+4. Watch the TERMINAL window (not the GUI!)
+
+WHAT YOU WILL SEE NOW
+
+BEFORE (Silent failure):
+  [Nothing - signal silently dropped]
+
+AFTER (Verbose output):
+  [RF CAPTURE] Power=0.052 Samples=131072
+  [DEBUG] Starting decode with 131072 samples
+  [DEBUG] PASS Layer 1: Sample count OK (131072)
+  [DEBUG] PASS Layer 2: Duration OK (65.5ms)
+  [DEBUG] PASS Layer 3: Power OK (0.052)
+  [DEBUG] PASS Layer 4: SNR OK (3.3dB)
+  [DEBUG] PASS Layer 5: Peak/Noise OK
+  [DEBUG] FAIL Layer 6: Pulses 2234 (range: 10-150)
+  [DEBUG] OOK failed, attempting FSK decoding...
+  [DEBUG] FSK: Calculated instantaneous frequency
+  [DEBUG] FSK: Decoded 65 bits
+  [DEBUG] PASS FSK: Sufficient bits (65)
+  [DECODE SUCCESS] Signal decoded
+
+INTERPRETING THE OUTPUT
+
+[RF CAPTURE] Power=0.XXX Samples=XXXXX
+  - HackRF detected RF activity
+  - If you DO NOT see this, antenna/HackRF problem
+  - If you DO see this, signal is reaching the decoder
+
+[DEBUG] PASS Layer 1-5...
+  - Signal quality checks passing
+  - Power, SNR, duration all good
+
+[DEBUG] FAIL Layer 6: Pulses XXXX
+  - OOK decoder failed (expected for Genie)
+  - Should trigger FSK fallback
+
+[DEBUG] OOK failed, attempting FSK decoding...
+  - FSK decoder activated (correct for Genie!)
+  - Should decode Genie Intellicode
+
+[DECODE SUCCESS] Signal decoded
+  - Signal successfully decoded!
+  - Remote should pair
+
+[DECODE FAIL] Rejected
+  - Signal failed all decoders
+  - Copy FULL output and analyze
+
+TROUBLESHOOTING
+
+PROBLEM: No [RF CAPTURE] output at all
+  - HackRF not receiving
+  - Check antenna connection
+  - Try moving remote closer (< 6 inches)
+  - Check HackRF green status light
+
+PROBLEM: [RF CAPTURE] but no [DEBUG] output
+  - Signal too weak (power < 0.045)
+  - Move remote MUCH closer
+  - Check remote battery
+  - Try different button
+
+PROBLEM: [DEBUG] output but [DECODE FAIL]
+  - Copy the ENTIRE debug output
+  - Send to me for analysis
+  - I will identify which layer is failing
+
+PROBLEM: Button does not trigger anything
+  - That button may be broken/dead
+  - Try other buttons on remote
+  - Check if LED lights up when pressed
+
+WHAT TO SEND ME IF IT FAILS
+
+Copy and paste the ENTIRE terminal output showing:
+  [RF CAPTURE] ...
+  [DEBUG] ...
+  [DECODE ...] ...
+
+Include:
+  - Which remote you are using (Genie G 1000 or Craftsman)
+  - Which button you pressed
+  - How close remote was to antenna
+  - Whether LED lit up when button pressed
+
+DEPLOYMENT STATUS
+
+DONE: Verbose [RF CAPTURE] output added
+DONE: Diagnostic threshold lowered (0.05 to 0.01)
+DONE: [DECODE SUCCESS/FAIL] output added
+DONE: FSK decoder integrated (from previous update)
+DONE: Genie Intellicode thresholds configured
+DONE: Debug output for ALL validation layers
+
+Ready to test!

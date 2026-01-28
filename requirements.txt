@@ -1,0 +1,7 @@
+numpy>=1.20.0
+scipy>=1.7.0
+PyQt5>=5.15.0
+
+# Optional: For real HackRF hardware support
+# pyrtlsdr>=0.2.0
+# hackrf>=0.1.0

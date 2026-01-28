@@ -1,0 +1,19 @@
+CLI DEBUG TOOL V2 - BUFFERED CAPTURE
+=====================================
+
+PROBLEM WITH V1
+---------------
+Your remote signal was being chopped into tiny pieces:
+- Captured: 773 samples (0.4ms)
+- Expected: 130,000+ samples (65ms)
+- Result: FAIL Layer 2 (duration too short)
+
+THE FIX - V2
+------------
+Added intelligent buffering that captures complete transmissions.
+
+READY TO TEST
+-------------
+python cli_debug_tool.py
+
+Press your remote and wait for the complete debug output!

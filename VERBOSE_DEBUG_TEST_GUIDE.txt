@@ -1,0 +1,106 @@
+🔬 VERBOSE DEBUG MODE - TESTING GUIDE
+=====================================
+
+✅ WHAT WAS FIXED
+-----------------
+1. Added flush=True to ALL print statements (prevents buffering)
+2. Added [INIT] message showing diagnostic mode status on startup
+3. Added [GUI] messages when you toggle the diagnostic checkbox
+4. Added GUI log message confirming console output is enabled
+
+🚀 HOW TO TEST
+--------------
+1. Open a terminal (IMPORTANT - must see console output!)
+   cd /home/montjac/garage_remote/
+   python garage_controller.py
+
+2. You should immediately see:
+   [INIT] Diagnostic mode: False
+
+3. Click "Connect HackRF" button
+   - Wait for green "✓ Connected" status
+
+4. Check the "Diagnostic Mode" checkbox
+   - You should see in CONSOLE:
+     [GUI] Diagnostic mode checkbox: True
+     [GUI] HackRF diagnostic_mode attribute: True
+   
+   - You should see in GUI LOG:
+     DIAGNOSTIC MODE ENABLED
+     Console output will show [RF CAPTURE] for every signal
+
+5. Click "START LEARNING MODE" (button turns red)
+
+6. Press your remote button (hold 2-3 seconds)
+
+7. Watch the CONSOLE (terminal window) for:
+   [RF CAPTURE] Power=0.XXX Samples=131072
+   [DEBUG] Starting decode...
+   [DEBUG] PASS/FAIL messages...
+   [DECODE ✓] or [DECODE ✗]
+
+📊 EXPECTED OUTPUT
+------------------
+CONSOLE (Terminal):
+  [INIT] Diagnostic mode: False
+  [GUI] Diagnostic mode checkbox: True
+  [GUI] HackRF diagnostic_mode attribute: True
+  [RF CAPTURE] Power=0.528 Samples=131072
+  [DEBUG] Starting decode with 131072 samples
+  [DEBUG] PASS Layer 1-5...
+  [DEBUG] FAIL Layer 6: Pulses 2234...
+  [DEBUG] OOK failed, attempting FSK...
+  [DECODE ✓] Success
+
+GUI LOG:
+  DIAGNOSTIC MODE ENABLED
+  Console output will show [RF CAPTURE] for every signal
+  ✅ SUCCESS! New remote paired: RMT-XXXXX
+
+❓ TROUBLESHOOTING
+------------------
+PROBLEM: No [INIT] message when starting
+  → You're not running from terminal
+  → Solution: Close GUI, open terminal, run: python garage_controller.py
+
+PROBLEM: No [GUI] messages when checking checkbox
+  → Checkbox not connected properly
+  → Solution: Restart the app from terminal
+
+PROBLEM: [GUI] shows True but no [RF CAPTURE] when pressing remote
+  → Remote not transmitting OR HackRF not receiving
+  → Check: Does remote LED light up?
+  → Check: Is HackRF status green?
+  → Try: Move remote VERY close (< 6 inches)
+
+PROBLEM: [RF CAPTURE] appears but [DECODE ✗] Rejected
+  → Signal detected but decode failed
+  → Action: Copy ENTIRE console output and send to me
+  → I'll analyze which validation layer is failing
+
+🎯 WHAT TO SEND ME IF IT FAILS
+-------------------------------
+1. ENTIRE console output from start to finish
+2. Screenshot of GUI showing:
+   - HackRF status (green/red)
+   - Diagnostic Mode checkbox (checked/unchecked)
+   - Learning Mode button (red/gray)
+3. Answer these:
+   - Which remote? (Genie G 1000 or Craftsman)
+   - Does remote LED light up when pressed?
+   - How close to antenna? (inches)
+   - Which button pressed?
+
+✅ DEPLOYMENT CHECKLIST
+-----------------------
+✅ Added flush=True to all print statements
+✅ Added [INIT] diagnostic mode status check
+✅ Added [GUI] checkbox toggle feedback
+✅ Added GUI log message about console output
+✅ FSK decoder integrated (for Genie Intellicode)
+✅ Genie thresholds configured (power, SNR, duration)
+✅ Verbose debug for all validation layers
+
+🚀 READY TO TEST!
+-----------------
+Run from terminal and watch for [INIT], [GUI], [RF CAPTURE], and [DEBUG] messages!

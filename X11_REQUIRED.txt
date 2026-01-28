@@ -1,0 +1,1 @@
+You need X11 display to run the GUI version

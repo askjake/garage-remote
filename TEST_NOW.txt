@@ -1,0 +1,57 @@
+CRITICAL FIX APPLIED - TEST NOW
+================================
+
+PROBLEM FOUND AND FIXED
+------------------------
+The code had a "continue" statement that was skipping ALL signals
+with power < 0.045. Since your noise floor is 0.047-0.048, even
+strong remote signals (0.05-0.15) were being skipped!
+
+FIX APPLIED
+-----------
+- Removed the "continue" statement
+- ALL signals now go to decoder
+- Decoder has its own thresholds (0.045 minimum)
+
+WHAT YOU WILL SEE NOW
+---------------------
+When you press the remote, you should see:
+
+[RF CAPTURE] Power=0.XXX Samples=131072
+[PRE-DECODE] About to call decoder with debug=True
+[DEBUG] Starting decode with 131072 samples
+[DEBUG] PASS/FAIL messages for each layer
+[POST-DECODE] Decoder returned: {...} or None
+[DECODE ✓] Success  OR  [DECODE ✗] Rejected
+
+TEST STEPS
+----------
+1. cd /home/montjac/garage_remote/
+2. python garage_controller.py
+3. Connect HackRF (green status)
+4. Check Diagnostic Mode checkbox
+5. Start Learning Mode (red button)
+6. Hold remote VERY close to antenna (< 6 inches)
+7. Press and HOLD button for 2-3 seconds
+8. Watch console for [PRE-DECODE] and [DEBUG] messages
+
+EXPECTED RESULT
+---------------
+You will now see the full decode process including:
+- Which validation layers pass/fail
+- Exact power, SNR, duration values
+- Whether OOK or FSK decoder succeeds
+
+IF IT STILL FAILS
+-----------------
+Send me the COMPLETE console output showing:
+- [RF CAPTURE] messages
+- [PRE-DECODE] messages  
+- [DEBUG] messages
+- [POST-DECODE] messages
+
+This will show EXACTLY which validation layer rejects your signal.
+
+READY TO TEST!
+--------------
+The decoder will now process EVERY signal!

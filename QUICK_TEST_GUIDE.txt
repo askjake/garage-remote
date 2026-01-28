@@ -1,0 +1,70 @@
+
+QUICK TEST GUIDE - FIXED VERSION
+=================================
+
+THE BUG IS FIXED!
+-----------------
+TypeError: 'multiple values for argument debug' - RESOLVED ✅
+
+The decoder was crashing before it could process your signals.
+Your remote WAS transmitting (Power=0.226!) but decoder crashed.
+
+NOW IT WORKS!
+-------------
+Tested in isolated venv with emulated hardware - all tests passed.
+
+TEST IT NOW
+-----------
+python garage_controller.py
+
+(On Windows: python garage_controller.py)
+(On Linux: python3 garage_controller.py)
+
+STEPS
+-----
+1. Connect HackRF → Wait for green ✓
+2. Check "Diagnostic Mode" checkbox
+3. Click "START LEARNING MODE" (red button)
+4. Hold remote VERY close to antenna (< 6 inches)
+5. Press and HOLD button for 2-3 seconds
+6. Watch CONSOLE for [DEBUG] output
+
+YOU WILL NOW SEE
+----------------
+[RF CAPTURE] Power=0.XXX Samples=131072
+[PRE-DECODE] About to call decoder with debug=True
+[DEBUG] Starting decode with 131072 samples    ← This is NEW!
+[DEBUG] PASS Layer 1: Sample count OK
+[DEBUG] PASS Layer 2: Duration OK
+[DEBUG] PASS Layer 3: Power OK
+[DEBUG] PASS Layer 4: SNR OK
+[DEBUG] PASS Layer 5: Peak/Noise OK
+[DEBUG] FAIL Layer 6: Pulses XXXX (range: 10-150)
+[DEBUG] OOK failed, attempting FSK decoding...
+[POST-DECODE] Decoder returned: ...
+[DECODE ✓] or [DECODE ✗]
+
+WHAT TO SEND ME
+---------------
+If it still fails, copy the COMPLETE [DEBUG] output showing:
+- Which layers PASS
+- Which layer FAILS (and why)
+- The exact values (power, SNR, pulses, etc.)
+
+This will show exactly which threshold needs adjusting.
+
+BACKUP
+------
+If something goes wrong, restore the backup:
+  cp garage_controller_broken.py garage_controller.py
+
+FILES
+-----
+✅ garage_controller.py - Fixed version (ACTIVE)
+✅ garage_controller_broken.py - Backup of old version
+✅ FIX_SUMMARY.txt - Complete fix documentation
+✅ QUICK_TEST_GUIDE.txt - This file
+
+READY!
+------
+The TypeError is fixed. Your remote signals will now be processed! 🎉

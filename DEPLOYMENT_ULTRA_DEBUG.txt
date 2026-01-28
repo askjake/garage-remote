@@ -1,0 +1,77 @@
+ULTRA-VERBOSE DEBUG VERSION DEPLOYED
+=====================================
+
+DEPLOYED FILES
+--------------
+- garage_controller.py (62 KB)
+  Added ultra-verbose debugging
+  Shows pulse detection details
+  Shows exactly which layer fails
+
+- ULTRA_DEBUG_GUIDE.txt
+  Complete usage instructions
+  What to look for in console output
+  How to send debug info
+
+WHAT WAS ADDED
+--------------
+1. Ultra-detailed pulse detection output:
+   - Rising edges detected
+   - Falling edges detected
+   - Threshold calculations
+   - Signal peak vs noise floor
+
+2. Start-of-decode summary:
+   - Expected pulse ranges
+   - Sample rate confirmation
+   - All validation thresholds
+
+3. Layer-by-layer results:
+   - PASS or FAIL for each layer
+   - Actual values vs thresholds
+   - Helpful diagnostic info
+
+THE PROBLEM (DIAGNOSED)
+------------------------
+Your remote transmits STRONG signals:
+- Power: up to 0.528 (excellent!)
+- SNR: up to 12.5 dB (excellent!)
+- Duration: 65.5ms (consistent)
+
+But they are ALL rejected at Layer 6 or 7 (pulse detection).
+
+This suggests your Genie Intellicode G 1000 remote uses:
+- FSK (Frequency Shift Keying) modulation
+- NOT OOK (On-Off Keying) that the decoder expects
+- Continuous carrier with frequency shifts for bits
+- No amplitude pulses to detect
+
+NEXT STEPS
+----------
+1. Run: python garage_controller.py
+2. Enable Diagnostic Mode
+3. Press your remote
+4. Copy the console output showing:
+   [DEBUG] Rising edges detected: X
+   [DEBUG] Falling edges detected: Y
+   [DEBUG] Pulses (min of both): Z
+   [DEBUG] FAIL Layer 6: ...
+
+5. Send me that output
+
+6. I will add FSK decoding support if pulses < 10
+
+CURRENT STATUS
+--------------
+- HackRF connected
+- Diagnostic mode working
+- Signal reception working (Power=0.528!)
+- All thresholds tuned for Genie
+- Pulse detection failing (likely FSK, not OOK)
+
+READY TO DEBUG
+--------------
+The ultra-verbose output will tell us EXACTLY what is happening
+at the pulse detection stage. Then we can add FSK support!
+
+Run it now!
